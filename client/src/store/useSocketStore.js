@@ -1,7 +1,14 @@
 import { create } from 'zustand';
 import { io } from 'socket.io-client';
 
-const URL = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5005';
+function getSocketUrl() {
+  if (import.meta.env.VITE_SOCKET_URL) return import.meta.env.VITE_SOCKET_URL;
+  if (import.meta.env.VITE_API_URL) {
+    return import.meta.env.VITE_API_URL.replace(/\/api\/?$/, '');
+  }
+  if (import.meta.env.DEV) return 'http://localhost:5005';
+  return typeof window !== 'undefined' ? window.location.origin : '';
+}
 
 export const useSocketStore = create((set, get) => ({
   socket: null,
@@ -15,7 +22,7 @@ export const useSocketStore = create((set, get) => ({
     if (!userId) return;
     if (get().socket?.connected) return;
 
-    const socket = io(URL);
+    const socket = io(getSocketUrl());
 
     socket.on('connect', () => {
       set({ isConnected: true });

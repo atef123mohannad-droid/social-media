@@ -1,0 +1,23 @@
+# Blueprint: https://render.com/docs/infrastructure-as-code
+# After first deploy, add MONGODB_URI, JWT_SECRET, and Cloudinary keys in the service → Environment.
+
+services:
+  - type: web
+    name: social-media
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci
+    startCommand: cd server && NODE_ENV=production node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

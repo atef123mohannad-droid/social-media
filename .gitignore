@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+
+# Secrets — never commit (templates like .env.example are tracked)
+.env
+server/.env
